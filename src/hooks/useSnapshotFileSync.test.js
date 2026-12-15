@@ -132,7 +132,10 @@ function mountDevice(name, folder, { tasks = [], decided = true, enabled = true,
 const parse = (folder) => JSON.parse(folder.text);
 
 describe('useSnapshotFileSync: save → write → read → apply across two devices', () => {
-  afterEach(() => { delete globalThis.localStorage; });
+  // The fixtures' stamps are from early October: with the real clock they fall
+  // behind the merge's tombstone horizon and a new task reads as a zombie.
+  beforeEach(() => { vi.useFakeTimers({ now: Date.parse('2026-10-02T12:00:00.000Z'), toFake: ['Date'] }); });
+  afterEach(() => { vi.useRealTimers(); delete globalThis.localStorage; });
 
   it('seeds from the first device, prompts the second, then converges edits both ways', async () => {
     const folder = makeFolder();

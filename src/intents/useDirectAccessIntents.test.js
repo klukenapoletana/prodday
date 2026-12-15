@@ -55,7 +55,8 @@ const mount = (transport) => {
 
 describe('useDirectAccessIntents', () => {
   beforeEach(() => {
-    vi.useFakeTimers();
+    // The clock of the fixtures' events: retention measures their age from now.
+    vi.useFakeTimers({ now: Date.parse('2026-10-10T13:00:00.000Z') });
     global.localStorage = mem();
     global.document = { hidden: false, addEventListener: vi.fn(), removeEventListener: vi.fn() };
     handled.length = 0;
