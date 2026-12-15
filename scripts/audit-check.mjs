@@ -63,6 +63,142 @@ const ACK = {
   // Published 2026-10-06. GHSA-68fv-2mgg-jv7q (source-map-js, via postcss) is
   // FIXED by the package.json override to ^1.2.2 (postcss 8.5 asks for
   // ^1.2.1, so the pin is in-major). These two have no in-major fix:
+  // December 2026: build-time tooling only (desktop packager, eslint, PWA build).
+  'GHSA-25mm-r35j-6hgm': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-343g-5v7x-x325': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-3wwj-8j6r-q339': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-4pf9-5fpx-xmr6': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-5qxq-cgm8-6j7r': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-6wwr-g865-f46r': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-72fp-85cc-g945': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-7c32-79xj-j3jp': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-9239-v992-p74f': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-98v3-7xjr-fg83': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-9hmx-4f52-v64x': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-ffhw-4r4q-5cwv': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-gvrf-jx37-rjv5': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-hqgx-p3r3-2cfg': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-jmj2-9c5q-vw73': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-mhqm-9wj8-w7r4': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-mpg7-vg3p-wc3m': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-p96f-8xj2-g85p': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-qv2w-fc3h-pm27': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-rgjp-p5j7-w36x': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-wpwg-r92p-fjjh': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-xm6h-2993-3ch9': {
+    disposition: 'accept', pkg: "tar (via electron-builder: app-builder-lib, @electron/rebuild, node-gyp)",
+    reason: "Archive extraction flaws (symlink escapes, header parsing, memory exhaustion). Only the desktop packager unpacks with it, on the build machine, archives of our own build and of Electron releases; prodday ships Android, and the desktop release workflow runs by hand only. The fixes are in tar 8, a major above the ^7 app-builder-lib pins.",
+    review: '2027-02-28',
+  },
+  'GHSA-3g3m-2fjr-6pw4': {
+    disposition: 'accept', pkg: "glob (via electron-builder: @electron/asar, temp/rimraf; via vite-plugin-pwa: workbox-build)",
+    reason: "Traversal and cancellation flaws in pattern matching over the build machine's own files: the desktop packager and the PWA service-worker build. Nothing of it reaches the app. The fixed glob is a major above what those packages pin.",
+    review: '2027-02-28',
+  },
+  'GHSA-c6wh-w8c3-cv3g': {
+    disposition: 'accept', pkg: "glob (via electron-builder: @electron/asar, temp/rimraf; via vite-plugin-pwa: workbox-build)",
+    reason: "Traversal and cancellation flaws in pattern matching over the build machine's own files: the desktop packager and the PWA service-worker build. Nothing of it reaches the app. The fixed glob is a major above what those packages pin.",
+    review: '2027-02-28',
+  },
+  'GHSA-qxr8-q827-836c': {
+    disposition: 'accept', pkg: "glob (via electron-builder: @electron/asar, temp/rimraf; via vite-plugin-pwa: workbox-build)",
+    reason: "Traversal and cancellation flaws in pattern matching over the build machine's own files: the desktop packager and the PWA service-worker build. Nothing of it reaches the app. The fixed glob is a major above what those packages pin.",
+    review: '2027-02-28',
+  },
+  'GHSA-c859-jr93-m5j4': {
+    disposition: 'accept', pkg: "minimatch (via electron-builder, eslint, workbox-build)",
+    reason: "Pattern matching slowdowns on crafted patterns. Only build and lint tools run it, over our own globs. The fix is minimatch 11.0.8+, a major above what eslint 9, electron-builder and workbox pin.",
+    review: '2027-02-28',
+  },
+  'GHSA-g3hv-75wg-m249': {
+    disposition: 'accept', pkg: "minimatch (via electron-builder, eslint, workbox-build)",
+    reason: "Pattern matching slowdowns on crafted patterns. Only build and lint tools run it, over our own globs. The fix is minimatch 11.0.8+, a major above what eslint 9, electron-builder and workbox pin.",
+    review: '2027-02-28',
+  },
   'GHSA-gcqx-w48m-w2h4': {
     disposition: 'accept', pkg: 'deepmerge (via vite-plugin-pwa: workbox-build, @rollup/plugin-node-resolve)',
     reason: 'mergeObject() can return objects with a poisoned prototype. Only the PWA service-worker build merges its own config with it, on the build machine; nothing of it reaches the app. No patched version (4.3.1 is the latest and affected).',
