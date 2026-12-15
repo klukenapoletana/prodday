@@ -16,8 +16,11 @@ export const TASK_MODAL_NOTES_KEY = 'dg-task-modal-notes';
  * The New/Edit Task modals' notes & subtasks, on desktop and phone: the
  * app's own notes panel (formatting, Shift+Enter, a linked vault note),
  * behind a button. See utils/taskModalNotes.js for what it edits.
+ *
+ * `formatBarTarget` (the phone's sheet): where the quick-format row goes
+ * while the notes are being typed in, as in the full-screen note editor.
  */
-export default function TaskModalNotes({ newTask, setNewTask, editingTask }) {
+export default function TaskModalNotes({ newTask, setNewTask, editingTask, formatBarTarget = null }) {
   const { t } = useTranslation();
   const {
     darkMode, borderClass, textSecondary, hoverBg,
@@ -29,6 +32,9 @@ export default function TaskModalNotes({ newTask, setNewTask, editingTask }) {
   const [open, setOpen] = useState(() => {
     try { return localStorage.getItem(TASK_MODAL_NOTES_KEY) === '1'; } catch { return false; }
   });
+  // The format row shows while a field in the panel has the focus; its
+  // buttons keep the focus where it is.
+  const [focused, setFocused] = useState(false);
   const toggle = () => setOpen((was) => {
     try { localStorage.setItem(TASK_MODAL_NOTES_KEY, was ? '0' : '1'); } catch { /* not remembered */ }
     return !was;
@@ -73,7 +79,11 @@ export default function TaskModalNotes({ newTask, setNewTask, editingTask }) {
     : { updateTaskNotes, addSubtask, toggleSubtask, deleteSubtask, updateSubtaskTitle };
 
   return (
-    <div data-task-modal-notes={isDraft ? 'draft' : 'task'}>
+    <div
+      data-task-modal-notes={isDraft ? 'draft' : 'task'}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
+    >
       <button
         type="button"
         data-task-modal-notes-toggle
@@ -104,6 +114,7 @@ export default function TaskModalNotes({ newTask, setNewTask, editingTask }) {
           onLoadWikiNote={hasWiki ? loadWikiNote : undefined}
           onSaveWikiNote={hasWiki ? saveWikiNote : undefined}
           onOpenInObsidian={hasWiki ? openInObsidian : undefined}
+          formatBarTarget={focused ? formatBarTarget : null}
         />
       )}
     </div>
