@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Check, Loader, Sparkles, Telescope, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useDayPlannerCtx } from '../context/DayPlannerContext.jsx';
@@ -19,6 +19,8 @@ import TaskDeadlineField from './TaskDeadlineField.jsx';
 import { extractTags, getRecurrenceLabel } from '../utils/taskUtils.js';
 import { formatLocalizedDate } from '../utils/localeFormatting.js';
 import useBackClose, { ABOVE_EDITORS } from '../hooks/useBackClose.js';
+import useKeyboardInset from '../hooks/useKeyboardInset.js';
+import { revealCaret } from '../utils/textareaCaret.js';
 import { aiFeatureOn } from '../ai.js';
 import { isEveryDay } from '../utils/recurrenceEngine.js';
 
@@ -71,15 +73,43 @@ const MobileNewTaskModal = () => {
   useBackClose({ open: showAddTask && isMobile, key: 'dgTaskEditor', onClose: closeEditor, coveredBy: ABOVE_EDITORS });
   useBackClose({ open: !!mobileEditingNativeEvent, key: 'dgNativeEventEditor', onClose: () => setMobileEditingNativeEvent(null) });
 
+  // The keyboard: the Android shell does not resize the page for it, so the
+  // sheet stands on it (useKeyboardInset) and keeps the field being typed in,
+  // and a note's caret, in view (utils/textareaCaret.js). The notes' format
+  // row sits at the sheet's foot while they are typed in (TaskModalNotes).
+  const keyboard = useKeyboardInset();
+  const sheetRef = useRef(null);
+  const [barTarget, setBarTarget] = useState(null);
+  const sheetOpen = showAddTask && isMobile;
+  useEffect(() => {
+    const sheet = sheetRef.current;
+    if (!sheetOpen || !sheet) return undefined;
+    const follow = () => requestAnimationFrame(() => {
+      const el = document.activeElement;
+      if (!el || !sheet.contains(el)) return;
+      if (el.tagName === 'TEXTAREA') revealCaret(el, sheet, 64);
+      else if (el.tagName === 'INPUT') el.scrollIntoView({ block: 'nearest' });
+    });
+    const types = ['input', 'click', 'keyup', 'focusin', 'dg-caret'];
+    for (const type of types) sheet.addEventListener(type, follow);
+    follow();
+    return () => { for (const type of types) sheet.removeEventListener(type, follow); };
+  }, [sheetOpen, keyboard]);
+
   return (
     <>
       {showAddTask && isMobile && (
-        <div className="fixed inset-0 z-[80] flex flex-col justify-end" onClick={closeEditor}>
+        <div className="fixed inset-0 z-[80] flex flex-col justify-end" style={{ paddingBottom: keyboard }} onClick={closeEditor}>
           <div className="bg-black/30 absolute inset-0" />
           <div
+            ref={sheetRef}
             className={`relative ${cardBg} rounded-t-2xl shadow-xl max-h-[85vh] overflow-y-auto`}
-            style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+            style={{
+              paddingBottom: keyboard ? 0 : 'calc(1rem + env(safe-area-inset-bottom, 0px))',
+              ...(keyboard ? { maxHeight: `calc(100vh - ${keyboard}px - 2rem)` } : {}),
+            }}
             onClick={(e) => e.stopPropagation()}
+            data-task-sheet
           >
             <div className={`flex items-center justify-between p-4 border-b ${borderClass}`}>
               <h3 className={`font-semibold ${textPrimary} text-lg`}>
@@ -462,7 +492,7 @@ const MobileNewTaskModal = () => {
               <TaskRemindersField />
               {/* Images, PDFs and audio on this task (utils/attachments.js). */}
               <TaskAttachmentsField />
-              <TaskModalNotes newTask={newTask} setNewTask={setNewTask} editingTask={mobileEditingTask} />
+              <TaskModalNotes newTask={newTask} setNewTask={setNewTask} editingTask={mobileEditingTask} formatBarTarget={barTarget} />
               {/* When it was created and completed (#2135); editing only. */}
               {mobileEditingTask && <TaskMetadataLine task={mobileEditingTask} />}
 
@@ -509,6 +539,7 @@ const MobileNewTaskModal = () => {
                 </button>
               )}
             </form>
+            <div ref={setBarTarget} className="sticky bottom-0 z-10" data-task-sheet-bar />
           </div>
         </div>
       )}
