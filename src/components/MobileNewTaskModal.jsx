@@ -75,7 +75,8 @@ const MobileNewTaskModal = () => {
 
   // The keyboard: the Android shell does not resize the page for it, so the
   // sheet stands on it (useKeyboardInset) and keeps the field being typed in,
-  // and a note's caret, in view (utils/textareaCaret.js). The notes' format
+  // and a note's caret, in view (utils/textareaCaret.js); the notes field is
+  // brought up to stand on the format row. The notes' format
   // row sits at the sheet's foot while they are typed in (TaskModalNotes).
   const keyboard = useKeyboardInset();
   const sheetRef = useRef(null);
@@ -84,16 +85,38 @@ const MobileNewTaskModal = () => {
   useEffect(() => {
     const sheet = sheetRef.current;
     if (!sheetOpen || !sheet) return undefined;
-    const follow = () => requestAnimationFrame(() => {
+    // Entering the notes, or the keyboard opening under them, brings the
+    // whole notes field into view with its foot just above the format row,
+    // what comes after it out of sight; a field taller than the space shows
+    // its top. While typing, only the caret is followed.
+    const BAR_FALLBACK_PX = 56;
+    const GAP_PX = 6;
+    const follow = (align) => requestAnimationFrame(() => {
       const el = document.activeElement;
       if (!el || !sheet.contains(el)) return;
-      if (el.tagName === 'TEXTAREA') revealCaret(el, sheet, 64);
-      else if (el.tagName === 'INPUT') el.scrollIntoView({ block: 'nearest' });
+      if (el.tagName === 'TEXTAREA') {
+        if (align && el.closest('[data-task-modal-notes]')) {
+          const box = sheet.getBoundingClientRect();
+          const field = el.getBoundingClientRect();
+          const bar = sheet.querySelector('[data-task-sheet-bar]')?.offsetHeight || BAR_FALLBACK_PX;
+          const visibleBottom = box.bottom - bar - GAP_PX;
+          sheet.scrollTop += field.height <= visibleBottom - box.top
+            ? field.bottom - visibleBottom
+            : field.top - box.top - GAP_PX;
+        }
+        revealCaret(el, sheet, 64);
+      } else if (el.tagName === 'INPUT') el.scrollIntoView({ block: 'nearest' });
     });
-    const types = ['input', 'click', 'keyup', 'focusin', 'dg-caret'];
-    for (const type of types) sheet.addEventListener(type, follow);
-    follow();
-    return () => { for (const type of types) sheet.removeEventListener(type, follow); };
+    const onFocus = () => follow(true);
+    const onType = () => follow(false);
+    const types = ['input', 'click', 'keyup', 'dg-caret'];
+    sheet.addEventListener('focusin', onFocus);
+    for (const type of types) sheet.addEventListener(type, onType);
+    follow(true);
+    return () => {
+      sheet.removeEventListener('focusin', onFocus);
+      for (const type of types) sheet.removeEventListener(type, onType);
+    };
   }, [sheetOpen, keyboard]);
 
   return (
@@ -106,7 +129,9 @@ const MobileNewTaskModal = () => {
             className={`relative ${cardBg} rounded-t-2xl shadow-xl max-h-[85vh] overflow-y-auto`}
             style={{
               paddingBottom: keyboard ? 0 : 'calc(1rem + env(safe-area-inset-bottom, 0px))',
-              ...(keyboard ? { maxHeight: `calc(100vh - ${keyboard}px - 2rem)` } : {}),
+              // With the keyboard up the sheet takes all the height above it,
+              // up to the status bar, so the notes reach the top of the screen.
+              ...(keyboard ? { maxHeight: `calc(100vh - ${keyboard}px - env(safe-area-inset-top, 0px) - 0.25rem)` } : {}),
             }}
             onClick={(e) => e.stopPropagation()}
             data-task-sheet
