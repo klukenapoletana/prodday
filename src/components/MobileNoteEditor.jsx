@@ -148,7 +148,9 @@ const MobileNoteEditor = ({ note, onClose, isDraft = false, onCreate }) => {
           compact={false}
           noAutoFocus
           fullPage
-          formatBarTarget={barTarget}
+          // The row is the keyboard's companion: closed with it, it goes,
+          // although the text keeps the focus.
+          formatBarTarget={keyboard > 0 ? barTarget : null}
         />
         <div className="mt-4 px-1">
           <AttachmentsField
