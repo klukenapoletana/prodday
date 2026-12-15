@@ -76,7 +76,9 @@ const MobileNewTaskModal = () => {
   // The keyboard: the Android shell does not resize the page for it, so the
   // sheet stands on it (useKeyboardInset) and keeps the field being typed in,
   // and a note's caret, in view (utils/textareaCaret.js); the notes field is
-  // brought up to stand on the format row. The notes' format
+  // brought up to stand on the format row. The row is the keyboard's
+  // companion: closed with the keyboard (Back, or its own hide key), it goes,
+  // although the notes keep the focus. The notes' format
   // row sits at the sheet's foot while they are typed in (TaskModalNotes).
   const keyboard = useKeyboardInset();
   const sheetRef = useRef(null);
@@ -517,7 +519,7 @@ const MobileNewTaskModal = () => {
               <TaskRemindersField />
               {/* Images, PDFs and audio on this task (utils/attachments.js). */}
               <TaskAttachmentsField />
-              <TaskModalNotes newTask={newTask} setNewTask={setNewTask} editingTask={mobileEditingTask} formatBarTarget={barTarget} />
+              <TaskModalNotes newTask={newTask} setNewTask={setNewTask} editingTask={mobileEditingTask} formatBarTarget={keyboard > 0 ? barTarget : null} />
               {/* When it was created and completed (#2135); editing only. */}
               {mobileEditingTask && <TaskMetadataLine task={mobileEditingTask} />}
 
